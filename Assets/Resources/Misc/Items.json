@@ -1,8 +1,8 @@
 ﻿{
   "items": [{
     "id": 1,
-    "name": "Iron ring of attack",
-    "description": "A basic ring made of iron, an amethyst is embedded into it.",
+    "name": "White staff",
+    "description": "A basic wooden staff with a white tip.",
     "tag": 2,
     "spritePath": "armorAndWeapons_8",
     "rarity": 1
