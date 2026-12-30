@@ -3,7 +3,9 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class InventoryItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class InventoryItem : MonoBehaviour,
+    IBeginDragHandler, IDragHandler, IEndDragHandler,
+    IPointerEnterHandler, IPointerExitHandler
 {
     private Image _itemIcon;
     private RectTransform _rectTransform;
@@ -30,8 +32,20 @@ public class InventoryItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         _itemIcon.sprite = item.sprite;
     }
     
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (eventData.dragging) return;
+        Tooltip.Singleton.Show(ItemInSlot);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        Tooltip.Singleton.Hide();
+    }
+
     public void OnBeginDrag(PointerEventData eventData)
     {
+        Tooltip.Singleton.Hide();
         transform.SetParent(_owner.draggablesTransform);
         _canvasGroup.blocksRaycasts = false;
         _itemIcon.raycastTarget = false;
